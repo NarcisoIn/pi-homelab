@@ -1,0 +1,11 @@
+# Credenciales reales — nunca subir al repo
+.env
+**/.env
+
+# Datos de contenedores
+**/data/
+**/config/
+
+# Sistema
+.DS_Store
+*.log

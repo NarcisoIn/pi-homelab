@@ -1,0 +1,14 @@
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=America/Mexico_City
+      - FTLCONF_webserver_api_password=${PIHOLE_PASSWORD}
+      - FTLCONF_dns_listeningMode=ALL
+      - PIHOLE_UID=1000
+      - PIHOLE_GID=1000
+    volumes:
+      - /home/pi/pihole:/etc/pihole

@@ -1,0 +1,24 @@
+services:
+  docker-controller-bot:
+    image: dgongut/docker-controller-bot:latest
+    container_name: docker-controller-bot
+    restart: always
+    network_mode: host
+    tty: true
+    environment:
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - TELEGRAM_ADMIN=${TELEGRAM_ADMIN}
+      - CONTAINER_NAME=docker-controller-bot
+      - TZ=America/Mexico_City
+      - LANGUAGE=ES
+      - BUTTON_COLUMNS=2
+      - CHECK_UPDATES=1
+      - CHECK_UPDATE_EVERY_HOURS=168
+      #- TELEGRAM_GROUP=
+      #- TELEGRAM_THREAD=1
+      #- TELEGRAM_NOTIFICATION_CHANNEL=
+      #- CHECK_UPDATE_STOPPED_CONTAINERS=1
+      #- EXTENDED_MESSAGES=0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/pi/docker-controller-bot/schedule:/app/schedule
